@@ -6,20 +6,19 @@ public static class Maths
 {
     public static float Magnitude(Vector2 a)
     {
-        //replace with correct formula 
-        return 0.0f;
+        return Mathf.Sqrt(a.x * a.x + a.y * a.y);
     }
 
     public static Vector2 Normalise(Vector2 a)
     {
-        //replace with correct formula 
-        return Vector2.zero;
+        float magnitude = Magnitude(a);
+        if (magnitude == 0) return Vector2.zero;
+        return new Vector2(a.x / magnitude, a.y / magnitude);
     }
 
     public static float Dot(Vector2 lhs, Vector2 rhs)
     {
-        //replace with correct formula 
-        return 0.0f;
+        return lhs.x * rhs.x + lhs.y * rhs.y;
     }
 
     /// <summary>
@@ -27,8 +26,7 @@ public static class Maths
     /// </summary>
     public static float Angle(Vector2 lhs, Vector2 rhs)
     {
-        //replace with correct formula 
-        return 0.0f;
+        return Mathf.Acos(Dot(lhs, rhs) / (Magnitude(lhs) * Magnitude(rhs)));
     }
 
     /// <summary>
@@ -36,7 +34,9 @@ public static class Maths
     /// </summary>
     public static Vector2 RotateVector(Vector2 vector, float degrees)
     {
-        //replace with correct formula 
-        return Vector2.zero;
+        float radians = degrees * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(radians);
+        float sin = Mathf.Sin(radians);
+        return new Vector2(vector.x * cos - vector.y * sin, vector.x * sin + vector.y * cos);
     }
 }
