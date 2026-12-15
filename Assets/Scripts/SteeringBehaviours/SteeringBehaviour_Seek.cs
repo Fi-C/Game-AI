@@ -7,6 +7,7 @@ public class SteeringBehaviour_Seek : SteeringBehaviour
     [Header("Seek Properties")]
     [Header("Settings")]
     public Vector2 m_TargetPosition;
+    public Vector2 m_CurrentPosition;
 
     [Space(10)]
 
@@ -16,8 +17,11 @@ public class SteeringBehaviour_Seek : SteeringBehaviour
 
     public override Vector2 CalculateForce()
     {
-        //delete me
-        return Vector2.zero;
+        m_DesiredVelocity = m_TargetPosition - m_CurrentPosition;
+        m_DesiredVelocity.Normalize();
+        m_DesiredVelocity *= m_Manager.m_Entity.m_MaxSpeed;
+        m_Steering = m_DesiredVelocity - m_Manager.m_Entity.m_Velocity;
+        return m_Steering * m_Weight;
     }
 
     protected override void OnDrawGizmosSelected()

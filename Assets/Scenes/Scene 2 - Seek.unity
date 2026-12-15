@@ -499,6 +499,7 @@ MonoBehaviour:
   m_Debug_CurrentVelocityColour: {r: 0, g: 1, b: 0, a: 1}
   m_Debug_SteeringColour: {r: 1, g: 0, b: 0, a: 1}
   m_TargetPosition: {x: 0, y: 0}
+  m_CurrentPosition: {x: 0, y: 0}
   m_Debug_TargetColour: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &1068036058
 MonoBehaviour:
