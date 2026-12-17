@@ -7,6 +7,8 @@ public class SteeringBehaviour_Arrive : SteeringBehaviour
     [Header("Arrive Properties")]
     [Header("Settings")]
     public Vector2 m_TargetPosition;
+
+    public Vector2 m_CurrentPosition;
     public float m_SlowingRadius; 
 
     [Space(10)]
@@ -20,9 +22,23 @@ public class SteeringBehaviour_Arrive : SteeringBehaviour
 
     public override Vector2 CalculateForce()
     {
-        //delete me
-        return Vector2.zero;
+        m_DesiredVelocity = m_TargetPosition - m_CurrentPosition;
+        float distance = m_DesiredVelocity.magnitude;
+        {
+            m_DesiredVelocity.Normalize();
+            m_DesiredVelocity *= m_Manager.m_Entity.m_MaxSpeed;
+
+            if (m_SlowingRadius > 0f && distance < m_SlowingRadius)
+            {
+                float slowingFactor = distance / m_SlowingRadius;
+                m_DesiredVelocity *= slowingFactor;
+            }
+        }
+
+        m_Steering = m_DesiredVelocity - m_Manager.m_Entity.m_Velocity;
+        return m_Steering * m_Weight;
     }
+
 
     protected override void OnDrawGizmosSelected()
     {

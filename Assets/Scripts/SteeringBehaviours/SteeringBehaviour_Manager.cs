@@ -9,7 +9,23 @@ public class SteeringBehaviour_Manager : MonoBehaviour
     public float m_RemainingForce;
     public List<SteeringBehaviour> m_SteeringBehaviours;
 
-	private void Awake()
+    public List<SteeringBehaviour> m_ActiveSteeringBehaviours
+    {
+        get
+        {
+            List<SteeringBehaviour> activeBehaviours = new List<SteeringBehaviour>();
+            foreach (SteeringBehaviour sb in m_SteeringBehaviours)
+            {
+                if (sb.m_Active)
+                {
+                    activeBehaviours.Add(sb);
+                }
+            }
+            return activeBehaviours;
+        }
+    }
+
+    private void Awake()
 	{
         m_Entity = GetComponent<MovingEntity>();
 
@@ -19,7 +35,7 @@ public class SteeringBehaviour_Manager : MonoBehaviour
 
 	public Vector2 GenerateSteeringForce()
     {
-        return m_SteeringBehaviours[0].CalculateForce();
+        return m_ActiveSteeringBehaviours[0].CalculateForce();
     }
 
     public void EnableExclusive(SteeringBehaviour behaviour)
